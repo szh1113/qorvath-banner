@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qorvath Banner — a turn-based tactics campaign</title>
+<meta name="description" content="Lead five banner-bearers across three hand-made maps: thornwood cover, high ground, healing springs, knockbacks, novas and a Hollow court to break.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='22' y='8' width='7' height='84' fill='%235b4028'/%3E%3Cpath d='M29 12 L88 24 L29 40 Z' fill='%23b8323f'/%3E%3Ccircle cx='48' cy='25' r='6' fill='%23ffd166'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Qorvath Banner turn-based tactics game">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-name">QORVATH <span>BANNER</span></div>
+      <div class="brand-sub" id="mapName">Emberford Crossing</div>
+    </div>
+    <div class="stat"><label>ROUND</label><strong id="roundInfo">1 · Your move</strong></div>
+    <div class="stat"><label>HOLLOW LEFT</label><strong id="foesLeft">5</strong></div>
+    <div class="stat objective"><label>OBJECTIVE</label><strong id="objective">—</strong></div>
+    <nav class="topbtns">
+      <button id="btnHelp" type="button">? Help <kbd>H</kbd></button>
+      <button id="btnRestart" type="button" title="Restart this map">↻ Map</button>
+      <button id="btnSound" type="button" title="Toggle sound (M)">🔊</button>
+    </nav>
+  </header>
+
+  <div id="wrap">
+    <section id="boardWrap">
+      <canvas id="board"></canvas>
+      <div id="banner" class="hidden" role="status"></div>
+      <section id="overlay" class="hidden" aria-modal="true" role="dialog">
+        <div id="overlayCard"></div>
+      </section>
+    </section>
+
+    <aside id="sidebar">
+      <section id="unitCard" aria-live="polite"></section>
+      <section id="preview" class="hidden"></section>
+      <div id="actions">
+        <button id="btnSkill" type="button">Skill <kbd>Q</kbd></button>
+        <button id="btnWait" type="button">Wait <kbd>E</kbd></button>
+        <button id="btnEnd" type="button" class="primary">End turn <kbd>Space</kbd></button>
+      </div>
+      <section id="orderBox">
+        <h3>Turn order <span id="orderHint">— your company, then the Hollow</span></h3>
+        <div id="order"></div>
+      </section>
+      <section id="logBox">
+        <h3>Battle log</h3>
+        <div id="log" aria-live="polite"></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer id="hintbar">
+    <span><kbd>Click</kbd> select · move · strike</span>
+    <span><kbd>Arrows</kbd> cursor · <kbd>Enter</kbd> confirm · <kbd>Esc</kbd> cancel</span>
+    <span><kbd>Tab</kbd> next unit · <kbd>Q</kbd> skill · <kbd>E</kbd> wait</span>
+    <span><kbd>Space</kbd> end turn · <kbd>H</kbd> help · <kbd>M</kbd> mute</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
